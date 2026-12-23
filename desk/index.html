@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofía G. Grandía · Engineer, Product and Operations</title>
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<canvas id="room" aria-label="A retro desk. Click an outlined object to open a section."></canvas>
+<header id="title"><h1>Sofía G. Grandía</h1><p>Engineer, Product and Operations</p></header>
+<ul id="shortcuts"></ul>
+<div id="help"><span>Drag to look around · scroll to zoom · click an outlined object · find the surprises</span> <button class="pill" id="reset">Reset view</button></div>
+<div id="tip" class="pill" hidden></div>
+<div id="music" hidden>
+  <span>♪ Tchaikovsky, Violin Concerto (finale) · <a href="https://commons.wikimedia.org/wiki/File:Violinist_CARRIE_REHKOPF-TCHAIKOVSKY_VIOLIN_CONCERTO_3rd_mvt.ogg" target="_blank" rel="noopener">Carrie Rehkopf</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></span>
+  <button class="pill">Stop</button>
+  <audio src="assets/violin.mp3" preload="none"></audio>
+</div>
+
+<section id="about" class="view" style="--c:#cbc5b9" role="dialog" aria-label="Hi, I'm Sofía" hidden>
+  <button class="close pill">✕ Close</button>
+  <div class="body">
+    <h2 class="title">Hi, I'm Sofía</h2>
+    <p class="hint">Drag the files around. Click one to open it.</p>
+    <div class="device computer">
+      <div class="desk"><img class="me" src="assets/sofia.png" alt="Sofía standing on a green hill"></div>
+      <div class="screen" aria-live="polite"></div>
+      <div class="dials"><i class="grille"></i><i class="knob"></i></div>
+    </div>
+  </div>
+</section>
+<section id="work" class="view" style="--c:#f7f0e3" role="dialog" aria-label="What I do" hidden>
+  <button class="close pill">✕ Close</button>
+  <div class="body">
+    <h2 class="title">What I do</h2>
+    <p class="hint">Pick a pencil.</p>
+    <div class="row"></div>
+    <div class="note" aria-live="polite"></div>
+  </div>
+</section>
+<section id="skills" class="view dark" style="--c:#111014" role="dialog" aria-label="The keys I carry" hidden>
+  <button class="close pill">✕ Close</button>
+  <div class="body">
+    <h2 class="title">The keys I carry</h2>
+    <p class="hint">Click a tag to pull it to the front.</p>
+    <div class="ring"></div>
+    <div class="note" aria-live="polite"></div>
+  </div>
+</section>
+<section id="projects" class="view" style="--c:#f4efb6" role="dialog" aria-label="Side quests" hidden>
+  <button class="close pill">✕ Close</button>
+  <div class="body">
+    <h2 class="title">Side quests</h2>
+    <p class="hint">Insert a disk. These projects make me better at my day job.</p>
+    <div class="device drive">
+      <div class="screen" aria-live="polite"></div>
+      <div class="dials"><i class="slot"></i><i class="knob"></i></div>
+    </div>
+    <div class="disks"></div>
+  </div>
+</section>
+<section id="next" class="view" style="--c:#e8875f" role="dialog" aria-label="Where I'm going" hidden>
+  <button class="close pill">✕ Close</button>
+  <div class="body">
+    <h2 class="title">Where I'm going</h2>
+    <p class="hint">Press the keys in order to check if it aligns with you.</p>
+    <div class="device machine">
+      <div class="screen terminal">
+        <div id="log" aria-live="polite"></div>
+        <div class="prompt"><label for="command">&gt;</label><input id="command" autocomplete="off" spellcheck="false" enterkeyhint="send" placeholder="type help"></div>
+      </div>
+      <div class="keys">
+        <button class="pckey" data-run="goals"><small>1</small> Goals</button>
+        <button class="pckey" data-run="next"><small>2</small> Next</button>
+        <button class="pckey" data-run="email"><small>3</small> Email</button>
+        <button class="pckey" data-run="linkedin"><small>4</small> LinkedIn</button>
+        <button class="pckey" data-run="clear">Clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="vendor/three.min.js"></script>
+<script src="paintings.js?v=9"></script>
+<script src="sections.js?v=9"></script>
+<script src="scene.js?v=9"></script>
+</body>
+</html>
