@@ -295,7 +295,7 @@ function keyboard(g) {
   addEventListener("keydown", e => {
     if (windowOpen) {
       // typing in the terminal sounds the same
-      if (e.target.id === "command" && !e.repeat) clack(e.key === " " ? "" : e.key.toLowerCase());
+      if (["command", "question"].includes(e.target.id) && !e.repeat) clack(e.key === " " ? "" : e.key.toLowerCase());
       return;
     }
     const typed = e.key.toLowerCase();
@@ -369,10 +369,10 @@ function pencils(g) {
 }
 
 function floppies(g) {
-  [["#23803f", "weddings", -.57, -.57, .07], ["#efc92c", "jewellery", .57, -.57, -.08], ["#bd4a3c", "gatherings", -.57, .57, -.05], ["#c23a7c", "side quests", .57, .57, .09]]
+  [["#23803f", "weddings", -.43, -.43, .07], ["#efc92c", "jewellery", .43, -.43, -.08], ["#bd4a3c", "gatherings", -.43, .43, -.05], ["#c23a7c", "side quests", .43, .43, .09]]
     .forEach(([color, name, x, z, turn], i) => {
       const disk = new THREE.Group();
-      disk.scale.setScalar(.9);
+      disk.scale.setScalar(.68);
       disk.position.set(x, .05, z);
       disk.rotation.y = turn;
       g.add(disk);
@@ -479,6 +479,70 @@ function mug() {
   ring(g, .355, .022, "#efe6cb", [0, .765, 0], { rotate: [Math.PI / 2, 0, 0] });
   coffee = tube(g, .325, .325, .02, "#4a2a17", [0, levels[0], 0], { outline: false });
   ring(g, .2, .06, "#efe6cb", [.42, .42, 0]);
+}
+
+// A slider phone with its keyboard out, stickers and beaded charms: it opens the AI agent
+function mobile(g) {
+  const WHITE = "#f4f6f4", TEAL = "#2cc3d0";
+  const flat = [-Math.PI / 2, 0, 0];
+  const phone = new THREE.Group();
+  phone.rotation.y = -.14;
+  g.add(phone);
+
+  // slide-out keyboard
+  soft(phone, .96, .62, .09, TEAL, [0, .06, .38], { rotate: flat, radius: .22 });
+  picture(phone, .84, .34, texture(504, 204, (c, w, h) => {
+    c.fillStyle = TEAL;
+    c.fillRect(0, 0, w, h);
+    ["qwertyuiop", "asdfghjkl?", "zxcvbnm,.⌫"].forEach((row, r) => [...row].forEach((letter, i) => {
+      c.fillStyle = "#c9f4f6";
+      c.fillRect(i * 50 + 5, r * 68 + 6, 44, 56);
+      write(c, letter, i * 50 + 27, r * 68 + 36, 34, "#1c1e2c", SANS, "700");
+    }));
+  }), [0, .112, .46], flat);
+
+  // screen half, raised a little as if propped on the keyboard
+  const top = new THREE.Group();
+  top.position.set(0, .15, .14);
+  top.rotation.x = .28;
+  phone.add(top);
+  soft(top, 1.02, 1.04, .13, WHITE, [0, 0, -.52], { rotate: flat, radius: .3 });
+  box(top, .82, .02, .68, "#1c1e2c", [0, .07, -.56], { outline: false });
+  picture(top, .74, .6, texture(370, 300, (c, w, h) => {
+    c.fillStyle = SCREEN;
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = "#0c2529";
+    c.fillRect(0, 0, w, 40);
+    write(c, "▂▄▆      ▰▰▰", w / 2, 21, 24, "#8fe0e6");
+    write(c, "AI agent", w / 2, h * .46, 70, "#e8f4ee", MONO, "800");
+    write(c, "> ask me_", w / 2, h * .76, 40, "#ffb347", MONO, "800");
+  }), [0, .083, -.56], flat);
+  for (const [x, color] of [[-.24, "#3f9c55"], [0, "#aab4b3"], [.24, "#c4553a"]]) box(top, .18, .03, .09, color, [x, .08, -.13], { outline: false });
+
+  const sticker = (parent, emblem, color, size, position, turn) => {
+    const mesh = picture(parent, size, size, texture(128, 128, c => {
+      c.font = "96px sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.lineJoin = "round";
+      c.strokeStyle = "#fff";
+      c.lineWidth = 16;
+      c.strokeText(emblem, 64, 68);
+      c.fillStyle = color;
+      c.fillText(emblem, 64, 68);
+    }), position, [-Math.PI / 2, 0, turn]);
+    mesh.material.transparent = true;
+  };
+  sticker(top, "♥", "#ff5f98", .26, [-.43, .092, -.98], .35);
+  sticker(top, "★", "#f2b705", .22, [.44, .092, -.3], -.3);
+  sticker(top, "✿", "#e86fa8", .2, [.4, .092, -.96], .1);
+
+  // a strap of beads trailing onto the desk, ending in a heart and a star
+  ["#fff", "#ffb3cf", "#fff", "#8fe0e6", "#c9f06a", "#ffb3cf"].forEach((color, i) => {
+    ball(phone, .055, color, [.54 + Math.sin(i * .8) * .12, .06, -.12 + i * .12], { outline: false });
+  });
+  sticker(phone, "♥", "#ff5f98", .34, [.58, .1, .66], -.2);
+  sticker(phone, "★", "#f2b705", .3, [.74, .08, .46], .4);
 }
 
 function tower(drive) {
@@ -892,8 +956,9 @@ async function start() {
   clickable("about", "About me", 0, -.75, computer);
   keyboard(group(0, 1.65));
   clickable("next", "Where I'm going", 3, -1.55, tower);
+  clickable("ask", "Ask my AI agent", 2.82, 1.72, mobile, [1.2, .7, 1.4]);
   clickable("work", "What I do", -3.25, -.45, pencils, [1.5, 2.8, 1.5]);
-  clickable("projects", "Side quests", 4.15, 1.4, floppies);
+  clickable("projects", "Side quests", 4.75, 1.35, floppies);
   clickable("skills", "The keys I carry", -3.2, 1.15, keys, [1.8, .5, 2.2]);
 
   const resize = () => {

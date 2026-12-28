@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sofía G. Grandía · Engineering, Product and Operations</title>
-<link rel="icon" href="assets/favicon.png?v=1" sizes="180x180" type="image/png">
-<link rel="icon" href="assets/favicon.svg?v=1" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/favicon.png?v=1">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="icon" href="assets/favicon.png?v=34" sizes="180x180" type="image/png">
+<link rel="icon" href="assets/favicon.svg?v=34" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.png?v=34">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 <canvas id="room" aria-label="A retro desk. Click an outlined object to open a section."></canvas>
@@ -84,9 +84,47 @@
   </div>
 </section>
 
+<section id="ask" class="view" style="--c:#bcd9e6" role="dialog" aria-label="Ask my AI agent" hidden>
+  <button class="close pill">✕ Close</button>
+  <div class="body">
+    <h2 class="title">Ask my AI agent</h2>
+    <p class="hint">It answers about my CV, opens parts of my desk and drafts emails to me. It can make mistakes.</p>
+    <div class="suggestions">
+      <button class="pill" data-ask="What does she do at Sartorius?">What does she do at Sartorius?</button>
+      <button class="pill" data-ask="Show me her side projects">Show me her side projects</button>
+      <button class="pill" data-ask="Help me write her an email">Help me write her an email</button>
+    </div>
+    <div class="mobile">
+      <div class="shell">
+        <i class="speaker"></i>
+        <div class="screen chat">
+          <p class="status" aria-hidden="true"><span>▂▄▆ AI</span><span>built with Claude ▰▰▰</span></p>
+          <div id="chat" aria-live="polite"></div>
+          <div class="prompt"><label for="question">&gt;</label><input id="question" autocomplete="off" enterkeyhint="send" maxlength="300" placeholder="write a question"></div>
+        </div>
+        <div class="buttons" aria-hidden="true"><i class="call">✆</i><i class="nav">OK</i><i class="end">✆</i></div>
+        <svg class="sticker s1" viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff8fb4" d="M20 36C-6 19 6 0 20 12C34 0 46 19 20 36Z"/></svg><svg class="sticker s2" viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffd84d" d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg><svg class="sticker s3" viewBox="0 0 40 40" aria-hidden="true"><circle fill="#fff" cx="20" cy="9" r="8"/><circle fill="#fff" cx="31" cy="17" r="8"/><circle fill="#fff" cx="27" cy="30" r="8"/><circle fill="#fff" cx="13" cy="30" r="8"/><circle fill="#fff" cx="9" cy="17" r="8"/><circle fill="#ffc93c" cx="20" cy="21" r="7"/></svg>
+      </div>
+      <div class="slide">
+        <div class="qwerty"></div>
+        <svg class="sticker s4" viewBox="0 0 40 40" aria-hidden="true"><path fill="none" d="M12 26Q16 10 30 4Q26 16 28 27"/><path fill="#7fbf6a" d="M30 4Q38 6 36 14Q28 12 30 4Z"/><circle fill="#e8485a" cx="11" cy="30" r="8"/><circle fill="#e8485a" cx="29" cy="30" r="8"/></svg><svg class="sticker s5" viewBox="0 0 40 40" aria-hidden="true"><circle fill="#c9f06a" cx="20" cy="20" r="17"/><path fill="none" d="M12 24Q20 32 28 24M14 14v3M26 14v3"/></svg>
+      </div>
+      <div class="strap" aria-hidden="true">
+        <i class="bead" style="--b:#fff">S</i><i class="bead" style="--b:#ffb3cf">O</i><i class="bead" style="--b:#fff">F</i><i class="bead" style="--b:#8fe0e6">I</i><i class="bead" style="--b:#fff">A</i>
+        <svg class="sticker dangle" viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff8fb4" d="M20 36C-6 19 6 0 20 12C34 0 46 19 20 36Z"/></svg>
+      </div>
+      <div class="strap second" aria-hidden="true">
+        <i class="bead" style="--b:#c9f06a"></i><i class="bead" style="--b:#fff"></i><i class="bead" style="--b:#ffb3cf"></i>
+        <svg class="sticker dangle" viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffd84d" d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg>
+        <svg class="sticker dangle" viewBox="0 0 40 40" aria-hidden="true"><path fill="none" d="M12 26Q16 10 30 4Q26 16 28 27"/><path fill="#7fbf6a" d="M30 4Q38 6 36 14Q28 12 30 4Z"/><circle fill="#e8485a" cx="11" cy="30" r="8"/><circle fill="#e8485a" cx="29" cy="30" r="8"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
 <script src="vendor/three.min.js"></script>
-<script src="paintings.js?v=26"></script>
-<script src="sections.js?v=26"></script>
-<script src="scene.js?v=26"></script>
+<script src="paintings.js?v=34"></script>
+<script src="sections.js?v=34"></script>
+<script src="scene.js?v=34"></script>
 </body>
 </html>

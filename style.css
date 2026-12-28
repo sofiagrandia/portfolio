@@ -161,4 +161,47 @@ body.night #title { color:var(--cream); }
   #title h1 { font-size:30px; }
 }
 
+/* ask my AI agent: flip-screen phone */
+.suggestions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:12px; }
+.suggestions .pill { font-size:12px; }
+.mobile { --shell:#f4f6f4; --shade:#d3dbd9; --teal:#2cc3d0; position:relative; width:min(360px,calc(100% - 68px)); margin:0 auto 20px; }
+.shell { position:relative; z-index:1; padding:8px 18px 10px; border:3px solid var(--line); border-radius:38px 38px 24px 24px; background:var(--shell); box-shadow:inset -7px -7px 0 var(--shade),7px 8px 0 #24201a38; }
+.speaker { display:block; width:62px; height:7px; margin:0 auto 9px; border:2px solid var(--line); border-radius:9px; background:#8b9496; }
+.mobile .screen { height:min(230px,30vh); min-height:170px; margin:0; padding:0 11px 12px; border-radius:6px; box-shadow:0 0 0 5px #1c1e2c; font-size:13px; line-height:1.45; text-align:left; }
+.mobile .screen::after { display:none; }
+.chat .status { position:sticky; top:0; display:flex; justify-content:space-between; margin:0 -11px 8px; padding:2px 8px; background:#0c2529; color:#8fe0e6; font-size:11px; }
+.chat p { margin-bottom:8px; white-space:pre-wrap; }
+.chat p.command { color:var(--amber); }
+.chat p.draft { padding:7px 9px; border:1px dashed #8fe0e6; }
+.chat .action { display:block; width:max-content; max-width:100%; margin:0 0 10px; padding:4px 10px; border-radius:3px; background:var(--amber); color:#1c1e2c; font-weight:800; }
+.chat .prompt { display:flex; gap:8px; }
+.chat input { flex:1; min-width:0; padding:0; border:0; outline:0; background:none; color:inherit; font:inherit; }
+.buttons { display:flex; justify-content:center; gap:14px; margin-top:12px; font-style:normal; }
+.buttons i { display:grid; place-items:center; width:58px; height:27px; border:2px solid var(--line); border-radius:14px; background:#dfe5e4; box-shadow:inset 0 -3px 0 #b7c0bf; font:700 15px var(--sans); }
+.buttons .nav { width:74px; font-size:11px; border-radius:8px; }
+.buttons .call { color:#1f8a3b; }
+.buttons .end { color:#c4392c; }
+.slide { position:relative; margin:-12px -10px 0; padding:20px 9px 9px; border:3px solid var(--line); border-radius:12px 12px 26px 26px; background:var(--teal); box-shadow:inset -6px -6px 0 #1e9eab,7px 8px 0 #24201a38; }
+.qwerty div { display:flex; justify-content:center; gap:3px; margin:3px 0; }
+.qwerty button { flex:1; min-width:0; height:27px; border:1.5px solid var(--line); border-radius:6px; background:#bdeff2; box-shadow:0 2px 0 #12626b; font:700 13px var(--sans); }
+.qwerty button:active { transform:translateY(2px); box-shadow:none; }
+.qwerty .del { background:#8a9a9c; }
+.qwerty .space { flex:0 1 160px; }
+.qwerty .send { flex:0 1 80px; background:var(--amber); }
+.sticker { position:absolute; width:38px; height:38px; overflow:visible; pointer-events:none; stroke:var(--line); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 0 2px #fff) drop-shadow(2px 2px 0 #24201a40); }
+.s1 { top:-12px; left:-12px; rotate:-18deg; }
+.s2 { top:4px; right:14px; width:30px; height:30px; rotate:14deg; }
+.s3 { bottom:4px; left:10px; width:32px; height:32px; }
+.s4 { right:-20px; bottom:-14px; rotate:12deg; }
+.s5 { left:-18px; bottom:14px; width:32px; height:32px; rotate:-14deg; }
+.strap { position:absolute; z-index:2; top:52px; right:-26px; display:flex; flex-direction:column; align-items:center; gap:1px; transform-origin:top center; rotate:-7deg; animation:swing 3.2s ease-in-out infinite alternate; }
+.strap::before { content:""; width:2px; height:18px; background:var(--line); }
+.strap.second { top:auto; bottom:4px; right:auto; left:-30px; rotate:6deg; animation-delay:-1.6s; }
+.bead { display:grid; place-items:center; width:21px; height:21px; border:2px solid var(--line); border-radius:50%; background:var(--b); font:800 11px var(--sans); }
+.strap .sticker { position:static; }
+@keyframes swing { to { transform:rotate(6deg); } }
+@media (max-width:760px) {
+  .qwerty button { height:32px; }
+}
+
 @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
